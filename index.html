@@ -100,6 +100,21 @@ footer a{color:#fff!important}
 .rec .pm{display:block;margin-top:4px;font:600 13px Outfit,sans-serif;color:var(--red)}
 .aw{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--sea);font:600 12px Outfit,sans-serif;color:var(--sea)}
 .pavil{display:flex;gap:12px;align-items:flex-start;background:var(--sea2);border-radius:14px;padding:12px 14px}.pavil p{margin:0 0 4px;font-size:15px}
+
+.show{position:relative;aspect-ratio:4/3;max-height:72vh;width:100%;overflow:hidden;background:#0b3d58}
+@media(min-width:700px){.show{aspect-ratio:16/9}}
+.sl{position:absolute;inset:0;margin:0;opacity:0;animation:slfade 35s infinite}
+.sl img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 35s infinite;transform-origin:60% 40%}
+.sl:nth-child(even) img{transform-origin:30% 70%}
+.sl figcaption{position:absolute;left:16px;bottom:22px;color:#fff;font:600 clamp(20px,5vw,30px) Outfit,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.55);animation:capin 35s infinite;animation-delay:inherit}
+.show::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:2}
+.bar i{display:block;height:100%;background:#fff;animation:bar 5s linear infinite;transform-origin:left}
+@keyframes slfade{0%{opacity:0}1.71%{opacity:1}14.29%{opacity:1}16.00%{opacity:0}100%{opacity:0}}
+@keyframes kb{0%{transform:scale(1.02)}16.00%{transform:scale(1.14)}100%{transform:scale(1.14)}}
+@keyframes capin{0%{opacity:0;transform:translateY(14px)}3.57%{opacity:1;transform:none}13.57%{opacity:1}15.71%{opacity:0}100%{opacity:0}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.sl:first-child{opacity:1}}
 /* ---- animations ---- */
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
@@ -168,6 +183,7 @@ nav a.on{background:var(--sea);color:#fff}
   <g fill="#2f6b3c"><circle cx="190" cy="196" r="20"/><circle cx="214" cy="204" r="14"/><circle cx="12" cy="200" r="18"/></g>
  </svg>
 </header>
+<div class="show" aria-label="Photos of the apartment and garden"><figure class="sl" style="animation-delay:0s"><img src="img/apt-1.jpg" alt="The garden at night" style="animation-delay:0s" ><figcaption><span class="en">The garden at night</span><span class="hr">Vrt navečer</span></figcaption></figure><figure class="sl" style="animation-delay:5s"><img src="img/apt-2.jpg" alt="Your garden" style="animation-delay:5s" loading="lazy"><figcaption><span class="en">Your garden</span><span class="hr">Vaš vrt</span></figcaption></figure><figure class="sl" style="animation-delay:10s"><img src="img/apt-3.jpg" alt="Flowers in the garden" style="animation-delay:10s" loading="lazy"><figcaption><span class="en">Flowers in the garden</span><span class="hr">Cvijeće u vrtu</span></figcaption></figure><figure class="sl" style="animation-delay:15s"><img src="img/apt-4.jpg" alt="Garden and pergola" style="animation-delay:15s" loading="lazy"><figcaption><span class="en">Garden and pergola</span><span class="hr">Vrt i pergola</span></figcaption></figure><figure class="sl" style="animation-delay:20s"><img src="img/apt-5.jpg" alt="Lawn and garden beds" style="animation-delay:20s" loading="lazy"><figcaption><span class="en">Lawn and garden beds</span><span class="hr">Travnjak i gredice</span></figcaption></figure><figure class="sl" style="animation-delay:25s"><img src="img/apt-6.jpg" alt="Courtyard gate" style="animation-delay:25s" loading="lazy"><figcaption><span class="en">Courtyard gate</span><span class="hr">Ulaz u dvorište</span></figcaption></figure><figure class="sl" style="animation-delay:30s"><img src="img/apt-7.jpg" alt="Free parking in the courtyard" style="animation-delay:30s" loading="lazy"><figcaption><span class="en">Free parking in the courtyard</span><span class="hr">Besplatan parking u dvorištu</span></figcaption></figure><div class="bar"><i></i></div></div>
 
 <nav aria-label="Sections"><div class="scroll">
  <a href="#stay"><span class="en">Your stay</span><span class="hr">Boravak</span></a>
