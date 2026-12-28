@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Nona Fa guest guide</title>
+<meta name="claude:search" content="A bilingual (English and Croatian) mobile guest guide for a holiday studio in Rijeka, Croatia. Guests switch language and jump between sections: arrival and departure, house rules, parking, getting around, beaches, restaurants, current events and emergency numbers. It looks like a seaside postcard with an illustrated harbour header and blue sea bands. Also called a welcome book, house manual or digital guidebook.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm host, short practical sentences, a friend who lives here.
+   IDEA: a seaside postcard from Sušak that unfolds into the house manual.
+   PICTURE: Kvarner bay at dusk with Trsat castle on its hill and the studio's garden in front.
+   COLOUR and TYPE: Adriatic blue fields, white paper, Rijeka red accent; Outfit headings, Source Sans 3 body.
+   LAYOUT: header scene, sticky section chips, one calm column of cards, blue footer band. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1a22);--ink:light-dark(#10232d,#e8f1f5);--mute:light-dark(#4d6470,#a9bfca);--sea:light-dark(#0b5d86,#0e4d6e);--sea2:light-dark(#e6f2f8,#12303f);--red:light-dark(#c8102e,#ff5a6e);--line:light-dark(#d5e4ec,#1f3d4d);--card:light-dark(#ffffff,#10242f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,7vw,48px);font-weight:700}
+h2{font-size:28px;font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin:18px 0 6px}
+a{color:var(--sea)}
+:root[data-theme=dark] a{color:#7cc7ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) a{color:#7cc7ee}}
+html[data-lang=en] .hr,html[data-lang=hr] .en{display:none}
+header{background:var(--sea);color:#fff;position:relative}
+.hero{max-width:760px;margin:0 auto;padding:22px max(5vw,16px) 0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font:600 15px Outfit,sans-serif;opacity:.9}
+.lang{display:flex;border:1.5px solid rgba(255,255,255,.6);border-radius:999px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:10px 16px;min-height:44px;box-sizing:border-box;font:600 15px Outfit,sans-serif;color:#fff}
+.lang button[aria-pressed=true]{background:#fff;color:#0b5d86}
+.lang button:focus-visible{outline:3px solid #ffd166;outline-offset:-3px}
+.hero h1{margin:22px 0 8px}
+.hero p{margin:0 0 6px;max-width:34em;opacity:.95}
+.scene{display:block;width:100%;height:auto;margin-top:10px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:8px;max-width:760px;margin:0 auto;padding:10px max(5vw,16px);overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;text-decoration:none;color:var(--ink);background:var(--sea2);border-radius:999px;padding:9px 14px;font:600 15px Outfit,sans-serif;min-height:40px}
+main{max-width:760px;margin:0 auto;padding:8px max(5vw,16px) 40px}
+section{padding:28px 0 8px;border-bottom:1px solid var(--line)}
+section:last-child{border-bottom:0}
+.call{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--sea);color:#fff!important;text-decoration:none;font:600 16px Outfit,sans-serif}
+.btn.alt{background:var(--sea2);color:var(--ink)!important}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:8px 0}
+.tile{background:var(--sea2);border-radius:14px;padding:14px 16px}
+.tile b{display:block;font:700 30px/1.1 Outfit,sans-serif;color:var(--sea)}
+:root[data-theme=dark] .tile b{color:#7cc7ee}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tile b{color:#7cc7ee}}
+.tile span{font-size:15px;color:var(--mute)}
+ul,ol{padding-left:1.2em;margin:6px 0}
+li{margin:4px 0}
+.note{font-size:15px;color:var(--mute)}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0}
+.bin{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}
+.bin i{flex:none;width:26px;height:32px;border-radius:4px 4px 6px 6px;border:2px solid rgba(0,0,0,.15)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 14px Outfit,sans-serif;color:var(--mute)}
+td.n{text-align:right;white-space:nowrap}
+.ev{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.ev time{font:700 17px/1.2 Outfit,sans-serif;color:var(--red);white-space:nowrap}
+.ev p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.sos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.sos a{display:block;text-decoration:none;background:var(--sea2);border-radius:12px;padding:12px;color:var(--ink)!important}
+.sos a b{display:block;font:700 26px Outfit,sans-serif;color:var(--red)}
+.sos a span{font-size:14px}
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 0 12px;margin:6px 0 4px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(74%,260px);margin:0;scroll-snap-align:start;background:var(--sea2);border-radius:14px;overflow:hidden}
+.gal img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--line)}
+.gal figcaption{padding:8px 12px 10px;font-size:15px;line-height:1.3}
+.gal figcaption b{display:block;font:600 16px Outfit,sans-serif}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin-top:-4px}
+.galnav button{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;background:var(--sea2);text-align:center;font:600 20px/44px Outfit,sans-serif;color:var(--ink)}
+.galnav button:focus-visible{outline:3px solid var(--sea)}
+.credit{font-size:13px;color:var(--mute)}
+footer{background:var(--sea);color:#fff;padding:32px max(5vw,16px);text-align:center}
+footer a{color:#fff!important}
+@media(max-width:600px){.sos{grid-template-columns:repeat(2,minmax(0,1fr))}.bins{grid-template-columns:minmax(0,1fr)}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+
+
+.show{position:relative;aspect-ratio:4/3;max-height:72vh;width:100%;overflow:hidden;background:#0b3d58}
+@media(min-width:700px){.show{aspect-ratio:16/9}}
+.sl{position:absolute;inset:0;margin:0;opacity:0;animation:slfade 25s infinite}
+.sl img{width:100%;height:100%;object-fit:cover;display:block;animation:kb 25s infinite;transform-origin:60% 40%}
+.sl:nth-child(even) img{transform-origin:30% 70%}
+.sl figcaption{position:absolute;left:16px;bottom:22px;color:#fff;font:600 clamp(20px,5vw,30px) Outfit,sans-serif;text-shadow:0 2px 12px rgba(0,0,0,.55);animation:capin 25s infinite;animation-delay:inherit}
+.show::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.45));pointer-events:none}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.25);z-index:2}
+.bar i{display:block;height:100%;background:#fff;animation:bar 5s linear infinite;transform-origin:left}
+@keyframes slfade{0%{opacity:0}2.40%{opacity:1}20.00%{opacity:1}22.40%{opacity:0}100%{opacity:0}}
+@keyframes kb{0%{transform:scale(1.02)}22.40%{transform:scale(1.14)}100%{transform:scale(1.14)}}
+@keyframes capin{0%{opacity:0;transform:translateY(14px)}5.00%{opacity:1;transform:none}19.00%{opacity:1}22.00%{opacity:0}100%{opacity:0}}
+@keyframes bar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.sl:first-child{opacity:1}}
+
+.pbadge{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.pbadge svg{flex:none}.pbadge p{margin:0;font-size:15px;color:var(--mute)}
+@keyframes pwave{from{transform:translateX(0)}to{transform:translateX(-10px)}}
+.pbadge .pw{animation:pwave 2.4s ease-in-out infinite alternate}.pbadge .w2{animation-delay:-1.2s}
+.ports{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin:8px 0}
+.port{display:flex;gap:12px;align-items:flex-start;text-decoration:none;background:var(--sea2);border-radius:14px;padding:12px 14px;color:var(--ink)!important;transition:transform .2s ease,box-shadow .2s ease}
+.port:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(11,93,134,.2)}
+.pi{flex:none;width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:22px;border:2px solid var(--sea)}
+.pt b{display:block;font:600 16px Outfit,sans-serif;color:var(--sea);margin-bottom:2px}
+:root[data-theme=dark] .pt b{color:#7cc7ee}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .pt b{color:#7cc7ee}}
+.pv{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
+
+.rec .map{display:block;margin-top:6px;font:600 13px Outfit,sans-serif;color:var(--sea)}
+.rec .pt::after,.pavil>div::after{content:"📍 Google Maps ›";display:block;margin-top:6px;font:600 13px Outfit,sans-serif;color:var(--sea)}
+.rec .pm{display:block;margin-top:4px;font:600 13px Outfit,sans-serif;color:var(--red)}
+.aw{display:inline-block;margin-top:6px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--sea);font:600 12px Outfit,sans-serif;color:var(--sea)}
+.pavil{display:flex;gap:12px;align-items:flex-start;background:var(--sea2);border-radius:14px;padding:12px 14px}.pavil p{margin:0 0 4px;font-size:15px}
+/* ---- animations ---- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-1.5deg)}}
+@keyframes wave{from{transform:translateX(0)}to{transform:translateX(-40px)}}
+@keyframes glow{0%,100%{opacity:.85;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes sail{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+@keyframes fly{0%{transform:translate(-80px,10px)}100%{transform:translate(880px,-30px)}}
+@keyframes wing{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.4)}}
+.hero .top,.hero h1,.hero p{animation:fadeUp .9s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.15s}.hero p{animation-delay:.3s}
+.scene .sun{transform-box:fill-box;transform-origin:center;animation:glow 6s ease-in-out infinite}
+.scene .cloud{animation:drift 26s ease-in-out infinite alternate}
+.scene .cloud.c2{animation-duration:34s;animation-direction:alternate-reverse}
+.scene .waves{animation:wave 5s linear infinite alternate}
+.scene .boat{animation:sail 18s ease-in-out infinite alternate}
+.scene .boat>g{transform-box:fill-box;transform-origin:center bottom;animation:bob 3.2s ease-in-out infinite}
+.scene .bird{animation:fly 22s linear infinite}
+.scene .bird.b2{animation-delay:-9s;animation-duration:26s}
+.scene .bird path{transform-box:fill-box;transform-origin:center;animation:wing .6s ease-in-out infinite}
+.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.gal img{transition:transform .6s ease}
+.gal figure:hover img{transform:scale(1.06)}
+.btn,.tile,.sos a,nav a{transition:transform .2s ease,background-color .3s ease,color .3s ease,box-shadow .2s ease}
+.btn:hover,.sos a:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(11,93,134,.25)}
+.btn:active,.sos a:active{transform:scale(.97)}
+nav a.on{background:var(--sea);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.innerText.trim():''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+ <div class="hero">
+  <div class="top">
+   <div class="brand">Studio „Nona Fa“ · Rijeka</div>
+   <div class="lang" role="group" aria-label="Language">
+    <button id="b-hr" data-l="hr" aria-pressed="false">HR</button>
+    <button id="b-en" data-l="en" aria-pressed="true">EN</button>
+   </div>
+  </div>
+  <h1><span class="en">Welcome to Studio Nona Fa</span><span class="hr">Dobro došli u Studio Nona Fa</span></h1>
+  <p class="en">Everything you need for your stay in one place: arrival, house rules, parking, beaches, food and what's on in Rijeka.</p>
+  <p class="hr">Sve što trebate za boravak na jednom mjestu: dolazak, kućni red, parking, plaže, hrana i što se događa u Rijeci.</p>
+ </div>
+ <svg class="scene" viewBox="0 0 800 220" role="img" aria-label="Kvarner bay with Trsat castle on a hill">
+  <defs>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b5d86"/><stop offset="1" stop-color="#f3a76b"/></linearGradient>
+   <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7fae"/><stop offset="1" stop-color="#0a4664"/></linearGradient>
+  </defs>
+  <rect width="800" height="220" fill="url(#sky)"/>
+  <g fill="#fff" opacity=".55"><g class="cloud"><ellipse cx="420" cy="52" rx="46" ry="12"/><ellipse cx="444" cy="44" rx="24" ry="12"/></g><g class="cloud c2"><ellipse cx="700" cy="34" rx="36" ry="9"/><ellipse cx="716" cy="28" rx="18" ry="9"/></g></g>
+  <g fill="none" stroke="#10232d" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"><g class="bird"><path d="M0 60q6-6 12 0q6-6 12 0"/></g><g class="bird b2"><path d="M0 80q5-5 10 0q5-5 10 0"/></g></g>
+  <circle class="sun" cx="610" cy="120" r="34" fill="#ffd9a8" opacity=".9"/>
+  <path d="M0 140 Q120 110 240 132 T520 128 T800 120 V220 H0Z" fill="#6f8fa6" opacity=".55"/>
+  <path d="M0 150 L120 96 L210 70 L260 62 L330 96 L420 130 L800 140 V220 H0Z" fill="#2f5b4a"/>
+  <path d="M0 150 L120 96 L210 70 L232 66 L230 76 L130 108 L0 162Z" fill="#3f7660" opacity=".7"/>
+  <g fill="#e9e2d4"><rect x="214" y="44" width="58" height="26"/><rect x="226" y="30" width="16" height="16"/><rect x="250" y="36" width="14" height="10"/></g>
+  <g fill="#c9bfae"><rect x="214" y="62" width="58" height="8"/><rect x="226" y="40" width="16" height="6"/></g>
+  <g fill="#e9e2d4"><path d="M222 30h4v-4h4v4h4v-4h4v4h4v-6h-20z"/></g>
+  <rect y="150" width="800" height="70" fill="url(#sea)"/>
+  <g class="waves" stroke="#ffffff" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><path d="M60 172h40M180 186h60M420 168h50M560 190h70M690 174h40"/></g>
+  <g class="boat"><g><g transform="translate(520 156)"><path d="M0 10h70l-10 12H8z" fill="#fff"/><path d="M30 10V-26l24 32z" fill="#fff"/><path d="M28 10V-22L8 6z" fill="#ffe3c2"/></g></g></g>
+  <g transform="translate(40 120)"><path d="M0 100V58l60-34 60 34v42z" fill="#f6efe6"/><path d="M-6 60 60 20l66 40-6 4L60 30 0 64z" fill="#c8102e"/><rect x="22" y="70" width="22" height="22" fill="#0b5d86"/><rect x="76" y="70" width="22" height="30" fill="#7a4b2a"/></g>
+  <g fill="#2f6b3c"><circle cx="190" cy="196" r="20"/><circle cx="214" cy="204" r="14"/><circle cx="12" cy="200" r="18"/></g>
+ </svg>
+</header>
+<div class="show" aria-label="Photos of the studio"><figure class="sl" style="animation-delay:0s"><img src="../img/studio-1.jpg" alt="Your terrace" style="animation-delay:0s" ><figcaption><span class="en">Your terrace</span><span class="hr">Vaša terasa</span></figcaption></figure><figure class="sl" style="animation-delay:5s"><img src="../img/studio-2.jpg" alt="The studio" style="animation-delay:5s" loading="lazy"><figcaption><span class="en">The studio</span><span class="hr">Studio</span></figcaption></figure><figure class="sl" style="animation-delay:10s"><img src="../img/studio-3.jpg" alt="Morning coffee in the shade" style="animation-delay:10s" loading="lazy"><figcaption><span class="en">Morning coffee in the shade</span><span class="hr">Jutarnja kava u hladu</span></figcaption></figure><figure class="sl" style="animation-delay:15s"><img src="../img/studio-4.jpg" alt="Bed and kitchenette" style="animation-delay:15s" loading="lazy"><figcaption><span class="en">Bed and kitchenette</span><span class="hr">Krevet i čajna kuhinja</span></figcaption></figure><figure class="sl" style="animation-delay:20s"><img src="../img/studio-5.jpg" alt="Your own entrance" style="animation-delay:20s" loading="lazy"><figcaption><span class="en">Your own entrance</span><span class="hr">Vaš vlastiti ulaz</span></figcaption></figure><div class="bar"><i></i></div></div>
+
+<nav aria-label="Sections"><div class="scroll">
+ <a href="#stay"><span class="en">Your stay</span><span class="hr">Boravak</span></a>
+ <a href="#rules"><span class="en">House rules</span><span class="hr">Kućni red</span></a>
+ <a href="#parking">Parking</a>
+ <a href="#transport"><span class="en">Getting around</span><span class="hr">Prijevoz</span></a>
+ <a href="#events"><span class="en">What's on</span><span class="hr">Događanja</span></a>
+ <a href="#food"><span class="en">Restaurants</span><span class="hr">Restorani</span></a>
+ <a href="#beaches"><span class="en">Beaches</span><span class="hr">Plaže</span></a>
+ <a href="#explore"><span class="en">Explore</span><span class="hr">Izleti</span></a>
+ <a href="#sos"><span class="en">Emergency</span><span class="hr">Hitno</span></a>
+</div></nav>
+
+<main>
+<section id="stay">
+ <h2><span class="en">Your stay</span><span class="hr">Vaš boravak</span></h2>
+ <div class="big">
+  <div class="tile"><b>15:00</b><span class="en">Check-in from</span><span class="hr">Prijava od</span></div>
+  <div class="tile"><b>10:00</b><span class="en">Check-out at the latest</span><span class="hr">Odjava najkasnije</span></div>
+  <div class="tile"><b>22–08</b><span class="en">Quiet hours</span><span class="hr">Noćni mir</span></div>
+ </div>
+ <p class="en">Your host Sandra is happy to help with anything. Call or send a WhatsApp message.</p>
+ <p class="hr">Domaćica Sandra rado će pomoći oko svega. Nazovite ili pošaljite WhatsApp poruku.</p>
+ <div class="call">
+  <a class="btn" href="tel:+385915212353">+385 91 521 23 53</a>
+  <a class="btn alt" href="https://wa.me/385915212353">WhatsApp</a>
+ </div>
+ <p class="note">sandra.nemarnik@gmail.com</p>
+
+ <h3>Wi-Fi</h3>
+ <p class="en">The network name and password are on the card next to this QR code. Scan the Wi-Fi QR code on the card to connect automatically.</p>
+ <p class="hr">Naziv mreže i lozinka nalaze se na kartici uz ovaj QR kod. Skenirajte Wi-Fi QR kod na kartici i spojit ćete se automatski.</p>
+
+ <h3><span class="en">In the studio</span><span class="hr">U studiju</span></h3>
+ <ul class="en">
+  <li>Key: in the key box on the entrance door (you received the code with your booking). To lock the door, lift the handle up, then turn the key.</li>
+  <li>Manuals for all appliances are in the drawer under the oven.</li>
+  <li>Tap water in Rijeka is excellent and safe to drink. Locals say whoever drinks Rijeka water always comes back.</li>
+  <li>Towels are changed every three days on request for stays longer than three days.</li>
+  <li>Please don't take the studio towels to the beach.</li>
+ </ul>
+ <ul class="hr">
+  <li>Ključ: u ormariću (kutiji) na ulaznim vratima (šifru ste dobili uz rezervaciju). Za zaključavanje podignite kvaku, a zatim okrenite ključ.</li>
+  <li>Upute za sve uređaje nalaze se u ladici ispod pećnice.</li>
+  <li>Voda iz slavine u Rijeci je izvrsna i pitka. Kažu da se tko se napije riječke vode, u Rijeku uvijek vraća.</li>
+  <li>Za boravke dulje od tri dana ručnike mijenjamo svaka tri dana, na vaš zahtjev.</li>
+  <li>Molimo ne nosite ručnike iz studija na plažu.</li>
+ </ul>
+
+ <h3><span class="en">Before you leave</span><span class="hr">Prije odlaska</span></h3>
+ <ol class="en">
+  <li>Let Sandra know what time you are leaving.</li>
+  <li>Switch off the lights, heating or air conditioning and appliances; close the windows.</li>
+  <li>Take the rubbish to the designated bin area.</li>
+  <li>Lock the door (lift the handle, turn the key) and put the key back in the key box on the door.</li>
+ </ol>
+ <ol class="hr">
+  <li>Javite Sandri u koliko sati odlazite.</li>
+  <li>Ugasite svjetla, grijanje ili klimu i uređaje; zatvorite prozore.</li>
+  <li>Smeće odložite u za to predviđeni prostor.</li>
+  <li>Zaključajte vrata (podignite kvaku, okrenite ključ) i vratite ključ u ormarić na vratima.</li>
+ </ol>
+</section>
+
+<section id="rules">
+ <h2><span class="en">House rules</span><span class="hr">Kućni red</span></h2>
+ <ul class="en">
+  <li>Quiet hours are from 10 pm to 8 am. Please respect our neighbours.</li>
+  <li>No smoking inside the studio. No pets.</li>
+  <li>Please close the parasols and roll up the awnings overnight and whenever the wind is strong (bura).</li>
+  <li>Please use electricity responsibly and switch off the air conditioning when you go out.</li>
+  <li>Guests are responsible for their belongings and behaviour in and around the studio. Breaking the house rules may end the stay.</li>
+ </ul>
+ <ul class="hr">
+  <li>Noćni mir je od 22:00 do 08:00. Molimo poštujte susjede.</li>
+  <li>Pušenje u studiju nije dopušteno. Kućni ljubimci nisu dopušteni.</li>
+  <li>Preko noći i kad puše jak vjetar (bura) molimo zatvorite suncobrane i podignite tende.</li>
+  <li>Molimo racionalno koristite struju i ugasite klimu kad izlazite.</li>
+  <li>Gosti su odgovorni za svoje stvari i ponašanje u studiju i okolici. Nepoštivanje kućnog reda može dovesti do prekida boravka.</li>
+ </ul>
+ <h3><span class="en">Rubbish and recycling</span><span class="hr">Smeće i reciklaža</span></h3>
+ <div class="bins">
+  <div class="bin"><i style="background:#1f6fd1"></i><span><b class="en">Blue</b><b class="hr">Plava</b> · <span class="en">paper and cardboard</span><span class="hr">papir i karton</span></span></div>
+  <div class="bin"><i style="background:#f2c230"></i><span><b class="en">Yellow</b><b class="hr">Žuta</b> · <span class="en">plastic, cans, drink cartons</span><span class="hr">plastika, limenke, tetrapak</span></span></div>
+  <div class="bin"><i style="background:#f07c1e"></i><span><b class="en">Orange</b><b class="hr">Narančasta</b> · <span class="en">glass bottles and jars</span><span class="hr">staklene boce i staklenke</span></span></div>
+  <div class="bin"><i style="background:#2f8a46"></i><span><b class="en">Green</b><b class="hr">Zelena</b> · <span class="en">everything else (mixed waste)</span><span class="hr">sve ostalo (miješani otpad)</span></span></div>
+ </div>
+ <p class="note"><span class="en">Please leave rubbish in the designated bin area. Colours used by the city of Rijeka.</span><span class="hr">Smeće odložite u za to predviđeni prostor. Boje spremnika Grada Rijeke.</span></p>
+</section>
+
+<section id="parking">
+ <h2>Parking</h2>
+ <p class="en">The studio has no private parking space; <b>free street parking</b> is available nearby. If you drive into the centre, these are the most practical car parks:</p>
+ <p class="hr">Studio nema vlastito parkirno mjesto; u blizini je <b>besplatno parkiranje na ulici</b>. Ako autom idete u centar, ovo su najpraktičnija parkirališta:</p>
+ <table class="stack">
+  <thead><tr><th><span class="en">Car park</span><span class="hr">Parkiralište</span></th><th><span class="en">Where</span><span class="hr">Gdje</span></th><th class="n"><span class="en">Price</span><span class="hr">Cijena</span></th></tr></thead>
+  <tbody>
+   <tr><td>Delta</td><td><span class="en">Large car park, 10 min walk to Korzo</span><span class="hr">Veliko parkiralište, 10 min hoda do Korza</span></td><td class="n">€0.80/h</td></tr>
+   <tr><td>Srednja Delta</td><td><span class="en">Closer to the centre</span><span class="hr">Bliže centru</span></td><td class="n">€1.30/h</td></tr>
+   <tr><td><span class="en">Zagrad B garage</span><span class="hr">Garaža Zagrad B</span></td><td><span class="en">Covered garage, 5 min to Korzo</span><span class="hr">Garaža, 5 min do Korza</span></td><td class="n">€0.80/h</td></tr>
+   <tr><td><span class="en">Kantrida pools garage</span><span class="hr">Garaža Bazeni Kantrida</span></td><td><span class="en">For the western beaches</span><span class="hr">Za plaže na zapadu</span></td><td class="n">€0.80/h</td></tr>
+  </tbody>
+ </table>
+ <p class="note"><span class="en">Street parking: pay by card at the meter, in the bmove app or at Tisak kiosks. Prices: Rijeka plus, December 2026.</span><span class="hr">Ulično parkiranje: kartica na automatu, aplikacija bmove ili kiosci Tisak. Cijene: Rijeka plus, prosinac 2026.</span> <a href="https://www.rijeka-plus.hr/parking-in-rijeka/">rijeka-plus.hr</a></p>
+</section>
+
+<section id="transport">
+ <h2><span class="en">Getting around</span><span class="hr">Prijevoz</span></h2>
+ <div class="big">
+  <div class="tile"><b>2.5 km</b><span class="en">to the centre (Korzo)</span><span class="hr">do centra (Korzo)</span></div>
+  <div class="tile"><b>550 m</b><span class="en">to Sušak-Pećine train stop</span><span class="hr">do stajališta Sušak-Pećine</span></div>
+ </div>
+ <h3><span class="en">City buses (Autotrolej)</span><span class="hr">Gradski autobusi (Autotrolej)</span></h3>
+ <ul>
+  <li><b>2</b> · Trsat – <span class="en">Centre</span><span class="hr">Centar</span> – Srdoči</li>
+  <li><b>6</b> · Podvežica – <span class="en">Centre</span><span class="hr">Centar</span></li>
+  <li><b>7 / 7A</b> · Vežica – <span class="en">Centre</span><span class="hr">Centar</span></li>
+ </ul>
+ <p class="en">A single ticket from the driver costs €2.50. Tickets from kiosks or the Autotrolej app are cheaper. Timetables: <a href="https://autotrolej.hr/en">autotrolej.hr</a></p>
+ <p class="hr">Pojedinačna karta kod vozača stoji 2,50 €. Karte na kioscima ili u aplikaciji Autotrolej su jeftinije. Vozni redovi: <a href="https://autotrolej.hr">autotrolej.hr</a></p>
+ <h3><span class="en">Taxi and transfers</span><span class="hr">Taksi i transferi</span></h3>
+ <p class="en">Taxis can be ordered by app (Uber, Bolt, Cammeo). Need a ride from the bus or train station or Rijeka airport (21 km)? Contact Sandra; if possible, we'll gladly help.</p>
+ <p class="hr">Taksi možete naručiti aplikacijom (Uber, Bolt, Cammeo). Trebate prijevoz s kolodvora ili zračne luke Rijeka (21 km)? Javite se Sandri; ako budemo u mogućnosti, rado ćemo pomoći.</p>
+ <p class="note"><span class="en">Free city Wi-Fi covers the centre and Trsat.</span><span class="hr">Besplatni gradski Wi-Fi pokriva centar i Trsat.</span></p>
+</section>
+
+<section id="events">
+ <h2><span class="en">What's on in Rijeka</span><span class="hr">Događanja u Rijeci</span></h2>
+ <div id="evlist"></div>
+ <div class="call">
+  <a class="btn" href="https://visitrijeka.hr/en/calendar-of-events"><span class="en">Full events calendar</span><span class="hr">Kalendar događanja</span></a>
+  <a class="btn alt" href="https://visitrijeka.hr/en/">Visit Rijeka</a>
+ </div>
+</section>
+
+<section id="food">
+ <h2><span class="en">Where to eat</span><span class="hr">Gdje jesti</span></h2>
+ <h3><span class="en">Near the studio (Sušak and Trsat)</span><span class="hr">U blizini (Sušak i Trsat)</span></h3>
+ <div class="ports"><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Bistro+Paris+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🥩</span><span class="pt"><b>Bistro Paris</b><span class="pv"><span class="en">Bistro</span><span class="hr">Bistro</span></span><span class="pm">750 m · €€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Destino+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍕</span><span class="pt"><b>Pizzeria Destino</b><span class="pv">Pizza</span><span class="pm">750 m · €</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Pizzeria+Pampas+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍕</span><span class="pt"><b>Pizzeria Pampas</b><span class="pv">Pizza, Trsat</span><span class="pm">1.1 km · €€</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Gardens+restoran+Trsat+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🌳</span><span class="pt"><b>Gardens</b><span class="pv"><span class="en">Restaurant, Trsat</span><span class="hr">Restoran, Trsat</span></span><span class="pm">1.5 km · €€€</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Tarsa+Trsat+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍺</span><span class="pt"><b>Tarsa</b><span class="pv"><span class="en">Local food and craft beer, Trsat</span><span class="hr">Domaća kuhinja i craft pivo, Trsat</span></span><span class="pm">1.8 km · €€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Trsatika+Trsat+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🔥</span><span class="pt"><b>Trsatika</b><span class="pv"><span class="en">Grill and pizza with a view, Trsat</span><span class="hr">Roštilj i pizza s pogledom, Trsat</span></span><span class="pm">€€</span></span></a></div>
+ <h3><span class="en">In the city centre</span><span class="hr">U centru grada</span></h3>
+ <div class="ports"><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=130+Centotrenta+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍝</span><span class="pt"><b>130 Centotrenta</b><span class="pv"><span class="en">Fresh homemade pasta made in front of you, Andrije Medulića 6</span><span class="hr">Domaća tjestenina rađena pred vama, Andrije Medulića 6</span></span><span class="pm">€€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Bistro+SapoRi+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🫒</span><span class="pt"><b>Bistro SapoRi</b><span class="pv"><span class="en">Modern Mediterranean, by the market, Zagrebačka 19</span><span class="hr">Moderna mediteranska kuhinja kraj placa, Zagrebačka 19</span></span><span class="pm">€€</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Konoba+Fiume+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🐟</span><span class="pt"><b>Konoba Fiume</b><span class="pv"><span class="en">Fish and local dishes by the market</span><span class="hr">Riba i domaća jela kraj placa</span></span><span class="pm">€€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Konoba+More+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🦐</span><span class="pt"><b>Konoba More</b><span class="pv"><span class="en">Fish and seafood</span><span class="hr">Riba i plodovi mora</span></span><span class="pm">€€</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Konoba+Na+Kantunu+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🐟</span><span class="pt"><b>Konoba Na Kantunu</b><span class="pv"><span class="en">Fresh fish, by the port</span><span class="hr">Svježa riba, uz luku</span></span><span class="pm">€€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Bistro+Mornar+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">⚓</span><span class="pt"><b>Bistro Mornar</b><span class="pv"><span class="en">Mediterranean, by the port</span><span class="hr">Mediteranska kuhinja, uz luku</span></span><span class="pm">€€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=San+Servolo+Bazarigov+prolaz+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍕</span><span class="pt"><b>San Servolo</b><span class="pv"><span class="en">Famous for its excellent pinsa (Roman-style pizza), plus Italian deli; Bazarigov prolaz 2</span><span class="hr">Poznat po odličnoj pinsi, uz talijanske delicije; Bazarigov prolaz 2</span></span><span class="pm">€</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Maslina+na+Zelenom+trgu+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🫒</span><span class="pt"><b>Maslina na Zelenom trgu</b><span class="pv"><span class="en">Pizza and pasta in the old town</span><span class="hr">Pizza i tjestenina u starom gradu</span></span><span class="pm">€€</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a></div>
+ <h3>PAVIL1ON Gastroteka</h3>
+ <a class="pavil" href="https://www.google.com/maps/search/?api=1&amp;query=PAVIL1ON+Gastroteka+Rijeka" target="_blank" rel="noopener" style="text-decoration:none;color:var(--ink)"><span class="pi" aria-hidden="true">🏛️</span><div>
+ <p class="en">New food hall in the renovated first pavilion of the city market: 11 food stalls and bars on two floors. Thai, sushi, Mexican tacos, vegan burgers, fried Neapolitan pizza, roast chicken, Italian cold cuts, craft beer and local rakija. Great for a quick, cheap lunch.</p>
+ <p class="hr">Novi gastro prostor u obnovljenom Prvom paviljonu riječke tržnice: 11 štandova i barova na dva kata. Tajlandska hrana, sushi, meksički tacos, veganski burgeri, pržena napuljska pizza, pečena piletina, talijanske delicije, craft pivo i domaće rakije. Odlično za brz i povoljan ručak.</p>
+ </div></a>
+ <h3><span class="en">World cuisine</span><span class="hr">Strana kuhinja</span></h3>
+ <div class="ports"><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Capote+y+Ol%C3%A9+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🥘</span><span class="pt"><b>Capote y Olé</b><span class="pv"><span class="en">Spanish: paella, tortilla, jamón</span><span class="hr">Španjolska: paella, tortilla, pršut</span></span><span class="pm">Verdijeva 6</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Thai+Thai+Pavil1on+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍜</span><span class="pt"><b>Thai Thai</b><span class="pv"><span class="en">Thai</span><span class="hr">Tajlandska</span></span><span class="pm">PAVIL1ON</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Taiyo+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍣</span><span class="pt"><b>Taiyo</b><span class="pv"><span class="en">Japanese, sushi</span><span class="hr">Japanska, sushi</span></span><span class="pm">Verdijeva 19a</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=TaiYang+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🥡</span><span class="pt"><b>TaiYang</b><span class="pv"><span class="en">Chinese, big portions</span><span class="hr">Kineska, velike porcije</span></span><span class="pm">Verdijeva 11a</span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Peking+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🦆</span><span class="pt"><b>Peking</b><span class="pv"><span class="en">Chinese, crispy duck</span><span class="hr">Kineska, hrskava patka</span></span><span class="pm">Bože Milanovića 18</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Koya+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍜</span><span class="pt"><b>Koya</b><span class="pv"><span class="en">Asian noodles</span><span class="hr">Azijski rezanci</span></span><span class="pm">Nikole Tesle 2A</span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a><a class="port rec" href="https://www.google.com/maps/search/?api=1&query=Marmota+Taqueria+Rijeka" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🌮</span><span class="pt"><b>Marmota Taqueria</b><span class="pv"><span class="en">Mexican tacos</span><span class="hr">Meksički tacos</span></span><span class="pm"><span class="en">Old town</span><span class="hr">Stari grad</span></span><span class="aw" title="Rijeka Gastronomic Ports"><span class="en">⚓ Gastro port</span><span class="hr">⚓ Gastro luka</span></span></span></a></div>
+ <h3><span class="en">For a special evening</span><span class="hr">Za posebnu večer</span></h3>
+ <ul>
+  <li><b>Nebo</b> · <span class="en">Michelin-starred, Hilton Rijeka Costabella</span><span class="hr">restoran s Michelinovom zvjezdicom, Hilton Rijeka Costabella</span> (€€€€)</li>
+  <li><b>Plavi Podrum</b> · <span class="en">fish and seafood in Volosko, near Opatija (Michelin guide)</span><span class="hr">riba i plodovi mora u Voloskom kraj Opatije (Michelin vodič)</span> (€€€)</li>
+ </ul>
+
+ <h3 id="ports"><span class="en">Rijeka Gastronomic Ports</span><span class="hr">Riječke gastronomske luke</span></h3>
+ <div class="pbadge" aria-hidden="true"><svg viewBox="0 0 64 64" width="56" height="56"><circle cx="32" cy="32" r="30" fill="#fff" stroke="#0b5d86" stroke-width="3"/><g fill="none" stroke="#0b5d86" stroke-width="2.4" stroke-linecap="round"><path class="pw" d="M10 40q5-5 10 0t10 0t10 0t10 0t10 0"/><path class="pw w2" d="M10 47q5-5 10 0t10 0t10 0t10 0t10 0"/></g><path d="M24 30h16v-6a5 5 0 0 0-3-9a6 6 0 0 0-10 0a5 5 0 0 0-3 9z" fill="#fff" stroke="#c8102e" stroke-width="2.4" stroke-linejoin="round"/></svg>
+ <p><span class="en">The Rijeka Tourist Board awards this quality label to restaurants for their food, ambience and service. Look for the sign on the door. Tap a category for the list of restaurants and addresses.</span><span class="hr">Riječka turistička zajednica dodjeljuje oznaku kvalitete restoranima prema ponudi, ambijentu i načinu rada. Potražite ovu oznaku na vratima. Dodirnite kategoriju za popis restorana i adrese.</span></p></div>
+ <div class="ports"><a class="port" href="https://visitrijeka.hr/en/fishermens-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🐟</span><span class="pt"><b><span class="en">Fishermen&#39;s ports</span><span class="hr">Ribarske luke</span></b><span class="pv">Na kantunu, Nautica, Borik, Ugor, Ribica, Konoba Fiume, Mornar, Girica</span></span></a><a class="port" href="https://visitrijeka.hr/en/local-produce-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🌿</span><span class="pt"><b><span class="en">Local produce ports</span><span class="hr">Luke lokalnih namirnica</span></b><span class="pv">Restoran Continental, Botel Marina, Kamov (Bonavia), Maslina na Zelenom trgu, Ugor, Lovorka</span></span></a><a class="port" href="https://visitrijeka.hr/en/dnevne-luke" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍽️</span><span class="pt"><b><span class="en">Daily ports (daily menus)</span><span class="hr">Dnevne luke (marende)</span></b><span class="pv">Na kantunu, La Scarpetta, Mezanin, Capote y Olé, Bodega Grill &amp; Beer, Konoba Blato, Tifan Co., Mornar</span></span></a><a class="port" href="https://visitrijeka.hr/en/barbeque-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🔥</span><span class="pt"><b><span class="en">Barbecue ports</span><span class="hr">Barbeque luke</span></b><span class="pv">Batak, Kooglana food&amp;bar, Bistro Paris, Bodega Grill &amp; Beer, Barbacoa, Lovorka</span></span></a><a class="port" href="https://visitrijeka.hr/en/global-flavours-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🌍</span><span class="pt"><b><span class="en">Global flavours ports</span><span class="hr">Luke okusa drugih zemalja</span></b><span class="pv">Marmota Taqueria, Capote y Olé, Koya, Pizzeria Destino, Taiyo, Peking</span></span></a><a class="port" href="https://visitrijeka.hr/en/vegan-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🌱</span><span class="pt"><b><span class="en">Vegan ports</span><span class="hr">Veganske luke</span></b><span class="pv">Rica, Koya, ŠtoRija, Tifan Co.</span></span></a><a class="port" href="https://visitrijeka.hr/en/family-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">👨‍👩‍👧</span><span class="pt"><b><span class="en">Family ports</span><span class="hr">Obiteljske luke</span></b><span class="pv">La Scarpetta, Botel Marina, Kooglana food&amp;bar, Tarsa, The Kitchen (Hilton), Lovorka</span></span></a><a class="port" href="https://visitrijeka.hr/en/wine-enthusiasts-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">🍷</span><span class="pt"><b><span class="en">Wine lovers&#39; ports</span><span class="hr">Luke za vinske entuzijaste</span></b><span class="pv">Na kantunu, Oštarija Familia, La Scarpetta, Nautica, Tarsa, Konoba Fiume, Mornar, Conca D&#39;oro, Girica</span></span></a><a class="port" href="https://visitrijeka.hr/en/unique-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">⭐</span><span class="pt"><b><span class="en">Unique ports</span><span class="hr">Luke posebnosti</span></b><span class="pv">Kancelarija brunch bar, 130 Centotrenta, Pivnica Cont, Kooglana food&amp;bar, Rica, Tarsa, King&#39;s Caffe, Nebo, Trsatica, Conca D&#39;oro</span></span></a><a class="port" href="https://visitrijeka.hr/en/business-gastronomic-ports" target="_blank" rel="noopener"><span class="pi" aria-hidden="true">💼</span><span class="pt"><b><span class="en">Business ports</span><span class="hr">Poslovne luke</span></b><span class="pv">Botel Marina, Capote y Olé, Ribica</span></span></a></div>
+ <p class="note"><span class="en">Our own favourites are listed above; these are the official picks.</span><span class="hr">Naše osobne preporuke su gore; ovo su službeno nagrađeni restorani.</span> <a href="https://visitrijeka.hr/en/gastronomy" target="_blank" rel="noopener">visitrijeka.hr</a></p>
+ <p class="note"><span class="en">Opening hours change in winter, so check before you go.</span><span class="hr">Radno vrijeme zimi se mijenja, provjerite prije odlaska.</span></p>
+</section>
+
+<section id="beaches">
+ <h2><span class="en">Beaches</span><span class="hr">Plaže</span></h2>
+ <p class="en">The swimming season runs from late spring to late autumn. Ploče and Kostanj hold the Blue Flag for clean sea. City buses go to all beaches.</p>
+ <p class="hr">Sezona kupanja traje od kasnog proljeća do kasne jeseni. Ploče i Kostanj nose Plavu zastavu za čisto more. Do svih plaža voze gradski autobusi.</p>
+ <h3><span class="en">Closest, on the east side (Pećine)</span><span class="hr">Najbliže, na istoku (Pećine)</span></h3>
+ <ul>
+  <li><b>Sablićevo</b> · 1.1 km</li>
+  <li><b>Glavanovo</b>, <b>Grčevo</b> · <span class="en">small beaches along Pećine</span><span class="hr">male plaže na Pećinama</span></li>
+  <li><b>Brajdica</b> · <span class="en">dog beach</span><span class="hr">plaža za pse</span></li>
+  <li><b>Kostrena</b> · 3.9 km, 7 min <span class="en">by car</span><span class="hr">autom</span></li>
+ </ul>
+ <div class="gal" tabindex="0"><figure><img src="../img/sablicevo.jpg" alt="Sablićevo" loading="lazy" width="720" height="540"><figcaption><b>Sablićevo</b><span class="en">1.1 km · closest beach</span><span class="hr">1,1 km · najbliža plaža</span></figcaption></figure><figure><img src="../img/glavanovo.jpg" alt="Glavanovo" loading="lazy" width="720" height="540"><figcaption><b>Glavanovo</b><span class="en">Pećine, pebbles and clear sea</span><span class="hr">Pećine, šljunak i čisto more</span></figcaption></figure><figure><img src="../img/grcevo.jpg" alt="Grčevo" loading="lazy" width="720" height="540"><figcaption><b>Grčevo</b><span class="en">Pećine, family beach</span><span class="hr">Pećine, obiteljska plaža</span></figcaption></figure><figure><img src="../img/brajdica.jpg" alt="Brajdica" loading="lazy" width="720" height="540"><figcaption><b>Brajdica</b><span class="en">Dog beach</span><span class="hr">Plaža za pse</span></figcaption></figure><figure><img src="../img/kostrena.jpg" alt="Kostrena" loading="lazy" width="720" height="540"><figcaption><b>Kostrena</b><span class="en">3.9 km · 7 min by car</span><span class="hr">3,9 km · 7 min autom</span></figcaption></figure></div><div class="galnav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button></div>
+ <h3><span class="en">West side (by car 17–22 min)</span><span class="hr">Zapad grada (autom 17–22 min)</span></h3>
+ <ul>
+  <li><b>Kantrida</b> · <span class="en">beaches, pools and a dog beach</span><span class="hr">plaže, bazeni i plaža za pse</span></li>
+  <li><b>Bivio</b>, <b>Ploče</b>, <b>Skalete</b>, <b>Kostanj</b> · <span class="en">linked by a seaside promenade</span><span class="hr">povezane šetnicom uz more</span></li>
+  <li><b>Preluk</b> · <span class="en">famous windsurfing bay</span><span class="hr">poznati zaljev za windsurfing</span></li>
+ </ul>
+ <div class="gal" tabindex="0"><figure><img src="../img/kantrida.jpg" alt="Kantrida" loading="lazy" width="720" height="540"><figcaption><b>Kantrida</b><span class="en">5 km · beaches and pools</span><span class="hr">5 km · plaže i bazeni</span></figcaption></figure><figure><img src="../img/kantrida-psi.jpg" alt="Kantrida" loading="lazy" width="720" height="540"><figcaption><b>Kantrida</b><span class="en">Dog beach</span><span class="hr">Plaža za pse</span></figcaption></figure><figure><img src="../img/bivio.jpg" alt="Bivio" loading="lazy" width="720" height="540"><figcaption><b>Bivio</b><span class="en">7 km · 19 min</span><span class="hr">7 km · 19 min</span></figcaption></figure><figure><img src="../img/ploce.jpg" alt="Ploče" loading="lazy" width="720" height="540"><figcaption><b>Ploče</b><span class="en">7.2 km · Blue Flag</span><span class="hr">7,2 km · Plava zastava</span></figcaption></figure><figure><img src="../img/skalete.jpg" alt="Skalete" loading="lazy" width="720" height="540"><figcaption><b>Skalete</b><span class="en">7.7 km · 19 min</span><span class="hr">7,7 km · 19 min</span></figcaption></figure><figure><img src="../img/kostanj.jpg" alt="Kostanj" loading="lazy" width="720" height="540"><figcaption><b>Kostanj</b><span class="en">8.9 km · Blue Flag</span><span class="hr">8,9 km · Plava zastava</span></figcaption></figure><figure><img src="../img/preluk.jpg" alt="Preluk" loading="lazy" width="720" height="540"><figcaption><b>Preluk</b><span class="en">9.2 km · 22 min</span><span class="hr">9,2 km · 22 min</span></figcaption></figure></div><div class="galnav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button></div>
+ <p><a href="https://visitrijeka.hr/en/"><span class="en">All beaches on Visit Rijeka</span><span class="hr">Sve plaže na Visit Rijeka</span></a></p>
+</section>
+
+<section id="explore">
+ <h2><span class="en">See and explore</span><span class="hr">Znamenitosti i izleti</span></h2>
+ <ul class="en">
+  <li><b>Trsat Castle</b> · fortress with the best view of the city, 1.5 km away. Climb the Petar Kružić stairs down to the centre.</li>
+  <li><b>Korzo</b> · the main pedestrian street for a walk, coffee and shopping.</li>
+  <li><b>Maritime and History Museum</b> and the ship <b>Galeb</b>.</li>
+  <li><b>Benčić Art Quarter (Sugar Palace)</b> · museums in a restored historic complex.</li>
+  <li><b>Rječina canyon</b> · marked walking trail from Trsat to the river's source.</li>
+  <li><b>Opatija</b> (15 km) · charming coastal town with the Lungomare promenade.</li>
+  <li><b>Učka Nature Park</b> and <b>Veli vrh</b> · hiking and views over the Kvarner islands.</li>
+  <li><b>Platak</b> · mountain resort 30 min by car: hiking in summer, skiing and sledging in winter.</li>
+ </ul>
+ <ul class="hr">
+  <li><b>Trsatska gradina</b> · tvrđava s najljepšim pogledom na grad, 1,5 km. Do centra se spustite Trsatskim stubama.</li>
+  <li><b>Korzo</b> · glavna pješačka ulica za šetnju, kavu i shopping.</li>
+  <li><b>Pomorski i povijesni muzej</b> i brod <b>Galeb</b>.</li>
+  <li><b>Art kvart Benčić (Palača šećerane)</b> · muzeji u obnovljenom povijesnom kompleksu.</li>
+  <li><b>Kanjon Rječine</b> · markirana staza od Trsata do izvora Rječine.</li>
+  <li><b>Opatija</b> (15 km) · šarmantni primorski gradić sa šetnicom Lungomare.</li>
+  <li><b>Park prirode Učka</b> i <b>Veli vrh</b> · planinarenje i pogled na Kvarner.</li>
+  <li><b>Platak</b> · planinsko izletište 30 min autom: ljeti šetnje, zimi skijanje i sanjkanje.</li>
+ </ul>
+ <div class="gal" tabindex="0"><figure><img src="../img/rjecina.jpg" alt="Rječina canyon" loading="lazy" width="720" height="540"><figcaption><b>Rječina canyon</b><span class="en">Trail from Trsat to the river source</span><span class="hr">Staza od Trsata do izvora Rječine</span></figcaption></figure><figure><img src="../img/veli-vrh.jpg" alt="Veli vrh" loading="lazy" width="720" height="540"><figcaption><b>Veli vrh</b><span class="en">View over the whole Kvarner bay</span><span class="hr">Pogled na cijeli Kvarner</span></figcaption></figure><figure><img src="../img/preluk-surf.jpg" alt="Preluk" loading="lazy" width="720" height="540"><figcaption><b>Preluk</b><span class="en">Windsurfing bay towards Opatija</span><span class="hr">Zaljev za windsurfing prema Opatiji</span></figcaption></figure><figure><img src="../img/ucka.jpg" alt="Učka" loading="lazy" width="720" height="540"><figcaption><b>Učka</b><span class="en">Nature park: hiking, climbing, views</span><span class="hr">Park prirode: planinarenje i vidikovci</span></figcaption></figure><figure><img src="../img/platak.jpg" alt="Platak" loading="lazy" width="720" height="540"><figcaption><b>Platak</b><span class="en">Skiing and sledging in winter, 30 min</span><span class="hr">Zimi skijanje i sanjkanje, 30 min</span></figcaption></figure><figure><img src="../img/platak-ljeto.jpg" alt="Platak" loading="lazy" width="720" height="540"><figcaption><b>Platak</b><span class="en">Summer tubing, walks and picnics</span><span class="hr">Ljeti tubing, šetnje i piknici</span></figcaption></figure><figure><img src="../img/bike.jpg" alt="Rijeka bike ring" loading="lazy" width="720" height="540"><figcaption><b>Rijeka bike ring</b><span class="en">Cycling routes around the city</span><span class="hr">Biciklističke rute oko grada</span></figcaption></figure></div><div class="galnav"><button class="prev" aria-label="Previous">‹</button><button class="next" aria-label="Next">›</button></div>
+ <p><a href="https://visitrijeka.hr/en/">visitrijeka.hr</a></p>
+ <p class="credit"><span class="en">Photos: Visit Rijeka (Rijeka Tourist Board).</span><span class="hr">Fotografije: Visit Rijeka (TZ grada Rijeke).</span></p>
+</section>
+
+<section id="sos">
+ <h2><span class="en">Emergency numbers</span><span class="hr">Hitni brojevi</span></h2>
+ <div class="sos">
+  <a href="tel:112"><b>112</b><span class="en">All emergencies</span><span class="hr">Sve hitne službe</span></a>
+  <a href="tel:194"><b>194</b><span class="en">Ambulance</span><span class="hr">Hitna pomoć</span></a>
+  <a href="tel:192"><b>192</b><span class="en">Police</span><span class="hr">Policija</span></a>
+  <a href="tel:193"><b>193</b><span class="en">Fire brigade</span><span class="hr">Vatrogasci</span></a>
+  <a href="tel:195"><b>195</b><span class="en">Sea rescue</span><span class="hr">Spašavanje na moru</span></a>
+  <a href="tel:1987"><b>1987</b><span class="en">Road assistance (HAK)</span><span class="hr">Pomoć na cesti (HAK)</span></a>
+ </div>
+ <p class="note"><span class="en">Mountain rescue (HGSS): 112 or +385 91 721 0000.</span><span class="hr">Gorska služba spašavanja (HGSS): 112 ili +385 91 721 0000.</span></p>
+</section>
+</main>
+
+<footer>
+ <h2 style="font-size:26px"><span class="en">Enjoy Rijeka!</span><span class="hr">Uživajte u Rijeci!</span></h2>
+ <p class="en">Your host Sandra wishes you a pleasant stay. Coming back? Book directly with us:</p>
+ <p class="hr">Domaćica Sandra želi vam ugodan boravak. Vraćate se? Rezervirajte izravno kod nas:</p>
+ <p><a href="https://deluxe-apartments-nona-fa.book.rentl.io/">deluxe-apartments-nona-fa.book.rentl.io</a></p>
+ <p style="font-size:14px;opacity:.85">Studio „Nona Fa“ · Vlade Grozdanića 1, 51000 Rijeka</p>
+</footer>
+
+<script>
+{
+const EV=[
+ {s:"2026-11-28",e:"2027-01-10",d:{en:"28 Nov – 10 Jan",hr:"28. 11. – 10. 1."},t:{en:"Rijeka Advent",hr:"Advent u Rijeci"},p:{en:"Christmas lights on Korzo, ice rink at Exportdrvo, Santa's post office at Trsat Castle, festive food stalls.",hr:"Blagdanska rasvjeta na Korzu, klizalište na Exportdrvu, Djedova pošta na Trsatskoj gradini, blagdanska gastro ponuda."}},
+ {s:"2026-12-31",e:"2026-12-31",d:{en:"31 Dec",hr:"31. 12."},t:{en:"New Year's Eve on Korzo",hr:"Doček Nove godine na Korzu"},p:{en:"Open-air party from 9 pm; children's celebrations on the ice rink and at Trsat Castle at noon.",hr:"Doček na otvorenom od 21 h; dječji doček na klizalištu i na Trsatskoj gradini u podne."}},
+ {s:"2027-01-22",e:"2027-01-22",d:{en:"22 Jan",hr:"22. 1."},t:{en:"Carnival Queen and city keys",hr:"Izbor kraljice Karnevala i predaja ključeva grada"},p:{en:"The Rijeka Carnival begins.",hr:"Počinje Riječki karneval."}},
+ {s:"2027-01-30",e:"2027-01-30",d:{en:"30 Jan",hr:"30. 1."},t:{en:"Children's Carnival Parade",hr:"Dječja karnevalska povorka"},p:{en:"Korzo, city centre.",hr:"Korzo, centar grada."}},
+ {s:"2027-02-07",e:"2027-02-07",d:{en:"7 Feb",hr:"7. 2."},t:{en:"International Carnival Parade",hr:"Međunarodna karnevalska povorka"},p:{en:"The biggest carnival parade in Croatia, thousands of masks through the centre. Book early!",hr:"Najveća karnevalska povorka u Hrvatskoj, tisuće maškara kroz centar."}}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const now=new Date();const today=now.getFullYear()+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+String(now.getDate()).padStart(2,"0");
+const list=document.getElementById("evlist");
+function renderEv(){
+ const up=EV.filter(x=>x.e>=today);
+ if(!up.length){list.innerHTML='<p><span class="en">In summer Rijeka is full of concerts, festivals and open-air events. See what's on during your stay in the Visit Rijeka calendar.</span><span class="hr">Ljeti je Rijeka puna koncerata, festivala i događanja na otvorenom. Što se događa za vašeg boravka, pogledajte u kalendaru Visit Rijeke.</span></p>';return}
+ list.innerHTML=up.map(x=>'<div class="ev"><time>'+'<span class="en">'+esc(x.d.en)+'</span><span class="hr">'+esc(x.d.hr)+'</span></time><div><b class="en">'+esc(x.t.en)+'</b><b class="hr">'+esc(x.t.hr)+'</b><p class="en">'+esc(x.p.en)+'</p><p class="hr">'+esc(x.p.hr)+'</p></div></div>').join("");
+}
+renderEv();
+
+for(const g of document.querySelectorAll(".gal")){
+ const nav=g.nextElementSibling;const step=()=>{const f=g.querySelector("figure");return f?f.getBoundingClientRect().width+12:240};
+ nav.querySelector(".prev").addEventListener("click",()=>g.scrollBy({left:-step(),behavior:"smooth"}));
+ nav.querySelector(".next").addEventListener("click",()=>g.scrollBy({left:step(),behavior:"smooth"}));
+ g.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){g.scrollBy({left:step()});e.preventDefault()}if(e.key==="ArrowLeft"){g.scrollBy({left:-step()});e.preventDefault()}});
+}
+function setLang(l){
+ document.documentElement.dataset.lang=l;document.documentElement.lang=l;
+ for(const b of document.querySelectorAll(".lang button"))b.setAttribute("aria-pressed",b.dataset.l===l?"true":"false");
+ try{localStorage.setItem("nonafa-studio-lang",l)}catch(e){}
+}
+let saved=null;try{saved=localStorage.getItem("nonafa-studio-lang")}catch(e){}
+setLang(saved||((navigator.language||"").toLowerCase().startsWith("hr")?"hr":"en"));
+for(const b of document.querySelectorAll(".lang button"))b.addEventListener("click",()=>setLang(b.dataset.l));
+document.documentElement.classList.add("js");
+{const els=document.querySelectorAll("main section>h2,main section>p,main .big,main .tile,main .call,main .gal figure,main table,main .sos a,main .port,main .pavil,main .pbadge,main .bins,main ul,main ol,footer h2");
+ els.forEach(e=>e.classList.add("rv"));
+ const io=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){x.target.classList.add("in");io.unobserve(x.target)}},{rootMargin:"0px 0px -8% 0px"});
+ els.forEach(e=>{const sib=[...e.parentElement.children].filter(c=>c.classList.contains("rv"));const k=sib.indexOf(e);if(e.matches(".tile,.gal figure,.sos a,.port"))e.style.transitionDelay=Math.min(k,5)*90+"ms";io.observe(e)});
+ const ev=document.getElementById("evlist");if(ev){ev.classList.add("rv");io.observe(ev)}
+ const links=[...document.querySelectorAll("nav a")];const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+ const so=new IntersectionObserver(es=>{for(const x of es)if(x.isIntersecting){links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+x.target.id));const on=links.find(a=>a.classList.contains("on"));if(on){const n=on.parentElement;n.scrollTo({left:on.offsetLeft-n.clientWidth/2+on.offsetWidth/2,behavior:"smooth"})}}},{rootMargin:"-45% 0px -50% 0px"});
+ secs.forEach(x=>x&&so.observe(x));
+}
+}
+</script>
+</body>
+</html>
